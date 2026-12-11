@@ -2,7 +2,7 @@
   "name": "CADCraft",
   "version": "0.20.1",
   "release": "0.20.1",
-  "revision": 2,
+  "revision": 3,
   "revision_programs": "rebuilt",
   "upstream_version": "0.20.1 (tag v0.20.1, 7526dc62)",
   "drawer": "CADCraft",
@@ -11,7 +11,7 @@
     "GUI_RENDERER=AUTO"
   ],
   "icon_source": "work:assets/app-icon/hicolor/64x64/apps/ai.storyteller.cadcraft.png",
-  "source_archive": "CADCraft-0.20.1-r2-source.zip",
+  "source_archive": "CADCraft-0.20.1-r3-source.zip",
   "source_archive_exclude": [
     "AGENTS.md",
     "CLAUDE.md",

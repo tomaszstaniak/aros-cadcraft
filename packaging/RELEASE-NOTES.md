@@ -1,4 +1,4 @@
-# CADCraft 0.20.1 for AROS, revision 2
+# CADCraft 0.20.1 for AROS, revision 3
 
 The AROS port of CADCraft 0.20.1, a 2D CAD drafting program. It opens and saves DWG and DXF drawings, opens SVG, and exports PDF, SVG and PNG. It is built for three AROS systems.
 
@@ -6,14 +6,24 @@ The AROS port of CADCraft 0.20.1, a 2D CAD drafting program. It opens and saves 
 
 | File | System |
 |---|---|
-| `CADCraft-0.20.1-r1-aros-x86_64-abiv11-pc.zip` | AROS x86_64, ABIv11 distributions (unchanged, from the 0.20.1-r1 release) |
-| `CADCraft-0.20.1-r2-aros-x86_64-abiv1-pc.zip` | AROS x86_64, mainline ABIv1 (nightly 2026-11-24 or later) |
-| `CADCraft-0.20.1-r2-aros-aarch64-abiv1-raspi.zip` | AROS on Raspberry Pi, AArch64 ABIv1 (mainline nightly 2026-11-24 or later) |
-| `CADCraft-0.20.1-r2-source.zip` | Port sources, patches, pinned inputs and build recipe |
+| `CADCraft-0.20.1-r3-aros-x86_64-abiv11-pc.zip` | AROS x86_64, ABIv11 distributions |
+| `CADCraft-0.20.1-r3-aros-x86_64-abiv1-pc.zip` | AROS x86_64, mainline ABIv1 (nightly 2026-11-24 or later) |
+| `CADCraft-0.20.1-r3-aros-aarch64-abiv1-raspi.zip` | AROS on Raspberry Pi, AArch64 ABIv1 (nightly 2026-11-24 or later) |
+| `CADCraft-0.20.1-r3-source.zip` | Port sources, patches, pinned inputs and build recipe |
 
 Each package runs only on the system it was built for. `SHA256SUMS` lists the checksums. The packages can also be installed with the AROS package manager: `apkg install cadcraft`.
 
-## What is new in revision 2
+## What is new in revision 3
+
+Fixed: on computers whose OpenGL driver takes textures smaller than 16384 pixels a side (8192 on many graphics cards), CADCraft stopped right after the start with "the window loop stopped after a panic" when the `GUI_RENDERER` ToolType was `AUTO` (the default) or `GPU`. This happened with hardware OpenGL, for example on an ABIv11 distribution on a real PC. CADCraft now asks the OpenGL driver for its limit. With `GUI_RENDERER=CPU` the program was not affected; that setting is no longer needed as a workaround.
+
+All three packages are rebuilt. The programs have no other changes. `CADCraft --version` prints `0.20.1-r3`.
+
+With the package manager: `apkg upgrade cadcraft`. Settings and data in `CADCraftData` are kept.
+
+Checked for this revision, in an emulator, on AROS One 1.3 (ABIv11), the mainline x86_64 nightly of 2026-12-08 and the Raspberry Pi nightly of 2026-12-07: an upgrade from the published package with the package manager, verification, a scripted session in the window ending with Save, and removal. The OpenGL path was started on Mesa's software renderer. Hardware OpenGL with a smaller texture limit, which this revision is for, was not available for testing; reports are welcome.
+
+## What was new in revision 2
 
 Revision 2 is a rebuild of the mainline x86_64 and Raspberry Pi packages for AROS nightly builds from 2026-11-24 on. The programs have no other changes. `CADCraft --version` prints `0.20.1-r2`.
 
